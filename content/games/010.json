@@ -2,7 +2,7 @@
   "url": "https://kayanoinubosaki.github.io/kayano-game-100/play/goldana-asobo/",
   "genre": "タッチ遊び",
   "status": "published",
-  "description": "画面をタッチするとゴルダナが現れる、小さな子ども向けのタッチ遊びアプリです。タップで増やしたり、長押しで集めたり、指で引っ張って動かしたりできます。ゴルダナたちは歩き回ったり、集まったり、歌ったりします。",
+  "description": "画面をタッチするとゴルダナが現れる、小さな子ども（1歳前後）向けのタッチ遊びアプリです。タップで増やしたり、長押しで集めたり、指で引っ張って動かしたりできます。ゴルダナたちは歩き回ったり、集まったり、歌ったりします。",
   "title": "ゴルダナとあそぼ",
   "image": "images/games/010.png",
   "tags": [
@@ -13,5 +13,26 @@
     "オフライン対応",
     "ゴルダナ"
   ],
-  "id": 10
+  "id": 10,
+  "noteUrl": "https://note.com/toshino_bakeinu/n/n76767578f529?app_launch=false",
+  "showUpcomingLabel": true,
+  "randomEligible": true,
+  "passwordProtected": false,
+  "_fieldStates": {
+    "description": "auto",
+    "image": "auto",
+    "tags": "auto",
+    "searchTerms": "auto",
+    "releaseDate": "auto",
+    "timeLabel": "auto",
+    "minutes": "auto",
+    "url": "auto",
+    "noteUrl": "auto",
+    "upcomingLabel": "auto",
+    "showUpcomingLabel": "auto",
+    "randomEligible": "auto",
+    "passwordProtected": "auto",
+    "art": "auto",
+    "artText": "auto"
+  }
 }
