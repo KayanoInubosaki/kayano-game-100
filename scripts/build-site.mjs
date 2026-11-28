@@ -78,6 +78,21 @@ export async function build({root=siteRoot,local=false,out=path.join(root,'dist'
  const template=siteView.renderHTML(await fs.readFile(path.join(root,'index.html'),'utf8'),content.site);
  // Validate all inputs before writing anything. Dist is an allowlist, never a copy of the checkout.
  if(!local){await fs.mkdir(out,{recursive:true});if((await fs.readdir(out)).length)fail('出力先が空ではありません。新しい空の出力先を指定してください');for(const name of publicFiles)await fs.copyFile(path.join(root,name),path.join(out,name));const used=new Set([...content.games.filter(g=>g.status!=='hidden').map(gameImage),...content.ips.map(ipImage)]);for(const rel of used){await fs.mkdir(path.dirname(path.join(out,rel)),{recursive:true});await fs.copyFile(path.join(root,rel),path.join(out,rel));}await fs.writeFile(path.join(out,'ip.html'),siteView.renderHTML(await fs.readFile(path.join(root,'ip.html'),'utf8'),content.site));await generatePages(out,content,template);}
+ if (!local && content.games.some(g=>g.id===10 && g.status!=='hidden')) {
+  const rel = 'play/goldana-asobo';
+  const catalog = JSON.parse(await fs.readFile(path.join(root,rel,'catalog.json'),'utf8'));
+  const assets = ['assets/icon192.png','assets/icon512.png',...catalog.images,...catalog.songs.map(t=>t.url),...Object.values(catalog.sounds)];
+  if(assets.some(name=>!/^assets\/[^/\\]+\.(png|wav)$/.test(name))) fail('ゲーム素材パスが不正');
+  const revision = createHash('sha256');
+  await fs.mkdir(path.join(out,rel,'assets'),{recursive:true});
+  for(const name of ['index.html','main.js','style.css','catalog.json','manifest.json',...assets]){
+   const bytes=await fs.readFile(path.join(root,rel,name));
+   revision.update(name).update(bytes);
+   await fs.writeFile(path.join(out,rel,name),bytes);
+  }
+  const worker=await fs.readFile(path.join(root,rel,'sw.js'),'utf8');
+  await fs.writeFile(path.join(out,rel,'sw.js'),worker.replace('BUILD_REVISION',revision.update(worker).digest('hex').slice(0,16)));
+ }
  const target=local?root:out;
  await fs.writeFile(path.join(target,'site-data.js'),encode(content.site,'KAYANO_SITE'));
  await fs.writeFile(path.join(target,'data.js'),(local?'':'window.KAYANO_PUBLIC_DATA = true;\nwindow.KAYANO_PUBLIC_STATS = '+JSON.stringify(core.stats(content.games))+';\n')+encode(local?content.games:content.games.filter(g=>g.status!=='hidden').map(core.publicGame),'KAYANO_GAMES'));
