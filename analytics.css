@@ -1,0 +1,39 @@
+.analytics-notice {
+  position: fixed;
+  z-index: 40;
+  inset-inline: 0;
+  bottom: 0;
+  margin: 0 auto;
+  width: min(100%, 40rem);
+  padding: .65rem .9rem max(.65rem, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  background: #f6f3e9;
+  color: #23392e;
+  border: 1px solid #849289;
+  border-radius: .75rem .75rem 0 0;
+  font: 500 .875rem/1.5 system-ui, sans-serif;
+}
+.analytics-notice[hidden] { display: none; }
+.analytics-notice p { margin: 0 0 .35rem; }
+.analytics-actions { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.analytics-actions button,
+.analytics-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: .3rem .65rem;
+  font: inherit;
+  color: inherit;
+}
+.analytics-actions button {
+  min-width: 6rem;
+  background: #fffdf5;
+  border: 1px solid #486052;
+  border-radius: .4rem;
+  cursor: pointer;
+}
+.analytics-actions a { text-decoration: underline; }
+.analytics-notice--inline { position: static; width: auto; margin: .5rem 0; }
+body:has(> .analytics-notice:not([hidden])) { padding-bottom: 9rem; }

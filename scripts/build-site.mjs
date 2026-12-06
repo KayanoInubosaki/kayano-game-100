@@ -8,7 +8,7 @@ const policy=createRequire(import.meta.url)('../content-policy.js');
 const core=createRequire(import.meta.url)('../core.js');
 const siteView=createRequire(import.meta.url)('../site.js');
 export const siteRoot=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-export const publicFiles=['index.html','ip.html','app.js','core.js','ip.js','styles.css','site.js','analytics.js','privacy.html','.nojekyll'];
+export const publicFiles=['index.html','ip.html','app.js','core.js','ip.js','styles.css','site.js','analytics.js','analytics.css','privacy.html','.nojekyll'];
 const safeId=/^[a-z0-9][a-z0-9-]*$/;
 function fail(message){throw Error(message);}
 function url(value,label){if(value==null||value==='')return;try{const u=new URL(value);if(!['https:','http:'].includes(u.protocol))throw Error();}catch{fail(label+' はHTTP(S) URLにしてください');}}
@@ -76,9 +76,19 @@ function withAnalytics(html, prefix, showSettings = true) {
  const settings = `<a href="${prefix}privacy.html">アクセス解析とプライバシー</a>`;
  html = html.replace('</head>', tag + '</head>');
  if (!showSettings) return html;
- if (html.includes('</footer>')) return html.replace('</footer>', settings + '</footer>');
- if (html.includes('data-analytics-settings')) return html.replace('data-analytics-settings', 'href="' + prefix + 'privacy.html"');
- return html.replace('</body>', '<p>' + settings + '</p></body>');
+ const notice = `<aside class="analytics-notice" data-analytics-notice hidden aria-label="アクセス解析の設定">
+<p>サイトの改善のため、アクセス解析へのご協力をお願いしています。</p>
+<div class="analytics-actions"><button type="button" data-analytics-choice="yes">許可する</button><button type="button" data-analytics-choice="no">許可しない</button><a href="${prefix}privacy.html">詳細を見る</a></div>
+<span role="status"></span></aside>`;
+ html = html.replace('</head>', `<link rel="stylesheet" href="${prefix}analytics.css"></head>`);
+ if (html.includes('</footer>')) {
+  return html.replace('</footer>', settings + '</footer>').replace('</body>', notice + '</body>');
+ }
+ if (html.includes('data-analytics-settings')) {
+  return html.replace('data-analytics-settings', `href="${prefix}privacy.html"`)
+   .replace('<small id="progress"', notice.replace('analytics-notice"', 'analytics-notice analytics-notice--inline"') + '<small id="progress"');
+ }
+ return html.replace('</body>', '<p>' + settings + '</p>' + notice + '</body>');
 }
 async function tagPublicPages(out, directory = out) {
  for (const entry of await fs.readdir(directory, {withFileTypes:true})) {
