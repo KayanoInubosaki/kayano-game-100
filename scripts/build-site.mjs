@@ -8,7 +8,7 @@ const policy=createRequire(import.meta.url)('../content-policy.js');
 const core=createRequire(import.meta.url)('../core.js');
 const siteView=createRequire(import.meta.url)('../site.js');
 export const siteRoot=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-export const publicFiles=['index.html','ip.html','app.js','core.js','ip.js','styles.css','site.js','.nojekyll'];
+export const publicFiles=['index.html','ip.html','app.js','core.js','ip.js','styles.css','site.js','analytics.js','privacy.html','.nojekyll'];
 const safeId=/^[a-z0-9][a-z0-9-]*$/;
 function fail(message){throw Error(message);}
 function url(value,label){if(value==null||value==='')return;try{const u=new URL(value);if(!['https:','http:'].includes(u.protocol))throw Error();}catch{fail(label+' はHTTP(S) URLにしてください');}}
@@ -70,6 +70,29 @@ export async function readContent(root=siteRoot){
  return {...groups,files,revision:revision.digest('hex')};
 }
 export function encode(data,symbol){return '/* 自動生成：正本は content/ のJSONです。直接編集しないでください。 */\nwindow.'+symbol+' = '+JSON.stringify(data,null,2)+';\n';}
+function withAnalytics(html, prefix, showSettings = true) {
+ const tag = `<script defer src="${prefix}analytics.js"></script>`;
+ if (html.includes(tag) || !html.includes('</head>')) fail('解析タグの挿入先が不正');
+ const settings = `<a href="${prefix}privacy.html">アクセス解析とプライバシー</a>`;
+ html = html.replace('</head>', tag + '</head>');
+ if (!showSettings) return html;
+ if (html.includes('</footer>')) return html.replace('</footer>', settings + '</footer>');
+ if (html.includes('data-analytics-settings')) return html.replace('data-analytics-settings', 'href="' + prefix + 'privacy.html"');
+ return html.replace('</body>', '<p>' + settings + '</p></body>');
+}
+async function tagPublicPages(out, directory = out) {
+ for (const entry of await fs.readdir(directory, {withFileTypes:true})) {
+  const file = path.join(directory, entry.name);
+  if (entry.isDirectory()) await tagPublicPages(out, file);
+  else if (entry.name.endsWith('.html')) {
+   const html = await fs.readFile(file, 'utf8');
+   // Redirect aliases count on their destination page.
+   if (html.includes('http-equiv="refresh"')) continue;
+   const prefix = '../'.repeat(path.relative(out, file).split(path.sep).length - 1);
+   await fs.writeFile(file, withAnalytics(html, prefix, entry.name !== 'privacy.html'));
+  }
+ }
+}
 export async function build({root=siteRoot,local=false,out=path.join(root,'dist')}={}){
  const content=await readContent(root);
  const siteRaw=await fs.readFile(path.join(root,'content/site.json'),'utf8');
@@ -78,6 +101,7 @@ export async function build({root=siteRoot,local=false,out=path.join(root,'dist'
  const template=siteView.renderHTML(await fs.readFile(path.join(root,'index.html'),'utf8'),content.site);
  // Validate all inputs before writing anything. Dist is an allowlist, never a copy of the checkout.
  if(!local){await fs.mkdir(out,{recursive:true});if((await fs.readdir(out)).length)fail('出力先が空ではありません。新しい空の出力先を指定してください');for(const name of publicFiles)await fs.copyFile(path.join(root,name),path.join(out,name));const used=new Set([...content.games.filter(g=>g.status!=='hidden').map(gameImage),...content.ips.map(ipImage)]);for(const rel of used){await fs.mkdir(path.dirname(path.join(out,rel)),{recursive:true});await fs.copyFile(path.join(root,rel),path.join(out,rel));}await fs.writeFile(path.join(out,'ip.html'),siteView.renderHTML(await fs.readFile(path.join(root,'ip.html'),'utf8'),content.site));await generatePages(out,content,template);}
+ if (!local) await tagPublicPages(out);
  if (!local && content.games.some(g=>g.id===10 && g.status!=='hidden')) {
   const rel = 'play/goldana-asobo';
   const catalog = JSON.parse(await fs.readFile(path.join(root,rel,'catalog.json'),'utf8'));
@@ -86,7 +110,8 @@ export async function build({root=siteRoot,local=false,out=path.join(root,'dist'
   const revision = createHash('sha256');
   await fs.mkdir(path.join(out,rel,'assets'),{recursive:true});
   for(const name of ['index.html','main.js','style.css','catalog.json','manifest.json',...assets]){
-   const bytes=await fs.readFile(path.join(root,rel,name));
+   let bytes=await fs.readFile(path.join(root,rel,name));
+   if (name==='index.html') bytes=withAnalytics(bytes.toString('utf8'),'../../');
    revision.update(name).update(bytes);
    await fs.writeFile(path.join(out,rel,name),bytes);
   }
