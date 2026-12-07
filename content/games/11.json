@@ -1,0 +1,31 @@
+{
+  "id": 11,
+  "title": "握れ！ダナ寿司",
+  "description": "レーンから流れてくる皿にタイミングよくゴルダナ寿司を乗せよう！\nハイスピード寿司提供ゲーム。",
+  "image": "images/games/617b56b9f275e7c354ee0be4.png",
+  "genre": "反射神経",
+  "searchTerms": "ゴルダナ,カジュアル,タイミング,反射神経",
+  "releaseDate": "2026-12-06",
+  "url": "https://labs.google.com/pillowfort/title/afb93737-a5df-4e79-b998-46ce354d7350",
+  "status": "upcoming",
+  "showUpcomingLabel": true,
+  "randomEligible": true,
+  "passwordProtected": false,
+  "_fieldStates": {
+    "description": "auto",
+    "image": "auto",
+    "tags": "auto",
+    "searchTerms": "auto",
+    "releaseDate": "auto",
+    "timeLabel": "auto",
+    "minutes": "auto",
+    "url": "auto",
+    "noteUrl": "auto",
+    "upcomingLabel": "auto",
+    "showUpcomingLabel": "auto",
+    "randomEligible": "auto",
+    "passwordProtected": "auto",
+    "art": "auto",
+    "artText": "auto"
+  }
+}
