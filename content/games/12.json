@@ -1,0 +1,64 @@
+{
+  "id": 12,
+  "title": "ちくわ、うますぎるだろ！！～スイのちくわ専門店～",
+  "description": "Chikuwa Is Ridiculously Good!! ~ Sui's Chikuwa Shop ~\n\nスイと一緒に、ちくわ専門店を開こう。仕入れたちくわを調理し、お客さんに合いそうな一品を提案。好物を見つけながら、営業を重ねてお店のRankを上げる経営ゲームです。\n\n体験版では開店からRank3までを遊べます。製品版には全13種類のちくわ料理、商品の値付け、新たな常連客、Rank10までの経営と物語を収録予定です。\n\nブラウザ体験版は2026年12月13日公開予定です。Windows製品版は2026年12月24日発売予定です。",
+  "image": "images/games/012.png",
+  "genre": "経営シミュレーション",
+  "tags": [
+    "ゴルダナ",
+    "経営シミュレーション"
+  ],
+  "releaseDate": "",
+  "status": "upcoming",
+  "showUpcomingLabel": true,
+  "randomEligible": false,
+  "passwordProtected": false,
+  "links": [
+    {
+      "label": "ブラウザ体験版（PLiCy）",
+      "url": "",
+      "enabled": false
+    },
+    {
+      "label": "ブラウザ体験版（フリーゲーム夢現）",
+      "url": "",
+      "enabled": false
+    },
+    {
+      "label": "無料体験版（itch.io）",
+      "url": "",
+      "enabled": false
+    },
+    {
+      "label": "無料体験版（BOOTH）",
+      "url": "",
+      "enabled": false
+    },
+    {
+      "label": "無料体験版（DLsite）",
+      "url": "",
+      "enabled": false
+    },
+    {
+      "label": "製品版（BOOTH）",
+      "url": "",
+      "enabled": false
+    },
+    {
+      "label": "製品版（DLsite）",
+      "url": "",
+      "enabled": false
+    },
+    {
+      "label": "Full version（itch.io）",
+      "url": "",
+      "enabled": false
+    }
+  ],
+  "authorProfile": "カヤノ（カヤノゲームス）\n\nゲームプランナー、ゲームデザイナーとしての実務経験を経て、現在は個人でゲームやショートアニメを制作しています。\n\n「カヤノ産ゲーム100本ノック」と題し、さまざまなジャンルのゲーム制作に取り組んでいます。",
+  "aiDisclosureJa": "ゲーム内のキャラクターイラスト、料理や家具のイラスト、UI素材、タイトルイラストなどは、作者が手描きで制作しています。\n\nゲームの企画・設計、イラスト制作、シナリオ執筆、監修・最終判断は作者が担当しています。\n\n一部の背景素材やオープニングムービーの制作には生成AIを活用しています。また、一部の文章制作や翻訳にもAIを活用しています。\n\nプログラムの実装・修正・テストにはCodexを使用しています。",
+  "aiDisclosureEn": "The game's character illustrations, food and furniture illustrations, UI artwork, and title illustration are hand-drawn by the creator.\n\nThe creator is responsible for the game's concept, game design, illustration, scenario writing, creative supervision, and final decisions.\n\nGenerative AI is used in the production of some background assets and the opening movie. AI is also used to assist with some writing and translation.\n\nCodex is used for programming, code revisions, and testing.",
+  "pressContact": "kayanogames.jp@gmail.com",
+  "copyright": "© カヤノゲームス",
+  "trailerUrl": "https://youtu.be/wF4hKbi8yeA"
+}
