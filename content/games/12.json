@@ -19,27 +19,27 @@
     {
       "label": "ブラウザ体験版（PLiCy）",
       "url": "https://plicy.net/GamePlay/243755",
-      "enabled": false
+      "enabled": true
     },
     {
       "label": "ブラウザ体験版（フリーゲーム夢現）",
       "url": "https://freegame-mugen.jp/simulation/game_16641.html",
-      "enabled": false
+      "enabled": true
     },
     {
       "label": "無料体験版（itch.io）",
       "url": "https://kayanoinubosaki.itch.io/chikuwa",
-      "enabled": false
+      "enabled": true
     },
     {
       "label": "無料体験版（BOOTH）",
       "url": "https://namakubiya.booth.pm/items/9350272",
-      "enabled": false
+      "enabled": true
     },
     {
       "label": "無料体験版（DLsite）",
       "url": "https://www.dlsite.com/girls/announce/=/product_id/RJ01795960.html",
-      "enabled": false
+      "enabled": true
     },
     {
       "label": "製品版（BOOTH）",
