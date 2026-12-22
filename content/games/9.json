@@ -1,9 +1,10 @@
 {
   "id": 9,
   "title": "おやすみ、おいしいながれぼし",
-  "description": "銀紙のナイトキャップをかぶった、眠たがりの「バタースター」を引っ張って滑らせ、\nおいしいおふとんに寝かせてあげる2D物理パズルゲームです。\n\nスプーンやフォークにぶつかって跳ねたり、シロップの上を滑ったり、おさとうを回収したり。全24ステージです。\n\n無料体験版は最初の6ステージを遊べます。\n製品版は2026年11月16日発売です。",
+  "description": "銀紙のナイトキャップをかぶった、眠たがりの「バタースター」を引っ張って滑らせ、\nおいしいおふとんに寝かせてあげる2D物理パズルゲームです。\n\nスプーンやフォークにぶつかって跳ねたり、シロップの上を滑ったり、おさとうを回収したり。\n\n無料体験版は最初の6ステージを遊べます。\n製品版は全24ステージを遊べます！",
   "image": "images/games/mw8rtihp-orhyfuno.jpg",
   "genre": "物理パズル",
+  "tags": [],
   "searchTerms": "2D,カジュアル,有料版あり",
   "releaseDate": "2026-11-09",
   "links": [
@@ -28,6 +29,7 @@
       "enabled": true
     }
   ],
+  "noteUrl": "https://note.com/toshino_bakeinu/n/n1e30cae69cdc",
   "status": "published",
   "showUpcomingLabel": false,
   "randomEligible": true,
