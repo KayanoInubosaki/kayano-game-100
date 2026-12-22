@@ -14,7 +14,7 @@
   "releaseDate": "2027-01-01",
   "randomEligible": false,
   "url": "",
-  "trailerUrl": "",
+  "trailerUrl": "https://www.youtube.com/watch?v=tcPslaIK9MM",
   "links": [
     {
       "label": "無料体験版（PLiCy）",
@@ -87,7 +87,11 @@
     },
     {
       "label": "製品版",
-      "value": "Windows 64bit版"
+      "value": "Windows 64bit版・ブラウザ版（Gumroad）"
+    },
+    {
+      "label": "ブラウザ製品版の動作確認",
+      "value": "Windows PC・iPhone Safari（横画面）で起動・操作・セーブ再開を確認済み"
     },
     {
       "label": "無料体験版公開予定",
