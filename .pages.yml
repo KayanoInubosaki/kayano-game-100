@@ -69,6 +69,76 @@
           "type": "text"
         },
         {
+          "name": "detailImage",
+          "label": "個別ページ用メイン画像",
+          "type": "image",
+          "options": {
+            "media": "games"
+          }
+        },
+        {
+          "name": "detailFacts",
+          "label": "追加作品情報",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "label",
+              "label": "項目",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "label": "内容",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "detailSections",
+          "label": "個別ページ紹介文",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "heading",
+              "label": "見出し",
+              "type": "string"
+            },
+            {
+              "name": "body",
+              "label": "本文",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "name": "gallery",
+          "label": "ゲーム画面",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "image",
+              "label": "画像",
+              "type": "image",
+              "options": {
+                "media": "games"
+              }
+            },
+            {
+              "name": "caption",
+              "label": "説明文",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "name": "trailerUrl",
+          "label": "紹介PV URL",
+          "type": "string"
+        },
+        {
           "name": "image",
           "label": "ゲーム画像",
           "type": "image",

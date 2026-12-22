@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';
-import {generatePages,gameImage,ipImage} from './seo-pages.mjs';
+import {generatePages,gameImage,ipImage,gameExtraImages} from './seo-pages.mjs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
@@ -30,6 +30,11 @@ export function validateRecords(games,ips){
      if(typeof r.releaseDate!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(r.releaseDate))fail('公開日はYYYY-MM-DDまたは空欄');
      const [y,m,d]=r.releaseDate.split('-').map(Number),dt=new Date(Date.UTC(y,m-1,d));if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==m-1||dt.getUTCDate()!==d)fail('存在しない公開日');
     }
+    for(const [field,keys] of [['detailFacts',['label','value']],['detailSections',['heading','body']],['gallery',['image','caption']]]){
+     if(r[field]!==undefined&&(!Array.isArray(r[field])||r[field].some(row=>!row||keys.some(key=>typeof row[key]!=='string' && !(field==='detailSections'&&key==='heading'&&row[key]==null)))))fail(field+' の形式が不正');
+    }
+    for(const rel of gameExtraImages(r))image({image:rel},'games');
+    url(r.trailerUrl,'PV URL');
     url(r.url,'ゲームURL');url(r.noteUrl,'note URL');
     if(r.links!==undefined){
      if(!Array.isArray(r.links))fail('配布・販売リンクは配列にしてください');
@@ -65,7 +70,7 @@ export async function readContent(root=siteRoot){
  validateRecords(groups.games,groups.ips);groups.games.sort((a,b)=>a.id-b.id);
  // Keep the current IP display order; new IPs follow the existing three.
  const order=['goldana','hamuji','mononoke'];groups.ips.sort((a,b)=>{const x=order.indexOf(a.id),y=order.indexOf(b.id);return (x<0?Infinity:x)-(y<0?Infinity:y)||a.id.localeCompare(b.id);});
- for(const [kind,records] of Object.entries(groups))for(const r of records){const rel=image(r,kind);await fs.access(path.join(root,rel));}
+ for(const [kind,records] of Object.entries(groups))for(const r of records){const rel=image(r,kind);await fs.access(path.join(root,rel));if(kind==='games')for(const extra of gameExtraImages(r))await fs.access(path.join(root,extra));}
  const revision=createHash('sha256');for(const f of files)revision.update(f.path+'\0').update(f.raw);
  return {...groups,files,revision:revision.digest('hex')};
 }
@@ -110,7 +115,7 @@ export async function build({root=siteRoot,local=false,out=path.join(root,'dist'
  content.revision=createHash('sha256').update(content.revision).update(siteRaw).digest('hex');
  const template=siteView.renderHTML(await fs.readFile(path.join(root,'index.html'),'utf8'),content.site);
  // Validate all inputs before writing anything. Dist is an allowlist, never a copy of the checkout.
- if(!local){await fs.mkdir(out,{recursive:true});if((await fs.readdir(out)).length)fail('出力先が空ではありません。新しい空の出力先を指定してください');for(const name of publicFiles)await fs.copyFile(path.join(root,name),path.join(out,name));const used=new Set([...content.games.filter(g=>g.status!=='hidden').map(gameImage),...content.ips.map(ipImage)]);for(const rel of used){await fs.mkdir(path.dirname(path.join(out,rel)),{recursive:true});await fs.copyFile(path.join(root,rel),path.join(out,rel));}await fs.writeFile(path.join(out,'ip.html'),siteView.renderHTML(await fs.readFile(path.join(root,'ip.html'),'utf8'),content.site));await generatePages(out,content,template);}
+ if(!local){await fs.mkdir(out,{recursive:true});if((await fs.readdir(out)).length)fail('出力先が空ではありません。新しい空の出力先を指定してください');for(const name of publicFiles)await fs.copyFile(path.join(root,name),path.join(out,name));const used=new Set([...content.games.filter(g=>g.status!=='hidden').flatMap(g=>[gameImage(g),...gameExtraImages(g)]),...content.ips.map(ipImage)]);for(const rel of used){await fs.mkdir(path.dirname(path.join(out,rel)),{recursive:true});await fs.copyFile(path.join(root,rel),path.join(out,rel));}await fs.writeFile(path.join(out,'ip.html'),siteView.renderHTML(await fs.readFile(path.join(root,'ip.html'),'utf8'),content.site));await generatePages(out,content,template);}
  if (!local) await tagPublicPages(out);
  if (!local && content.games.some(g=>g.id===10 && g.status!=='hidden')) {
   const rel = 'play/goldana-asobo';
