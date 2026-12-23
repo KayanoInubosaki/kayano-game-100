@@ -51,18 +51,18 @@
     },
     {
       "label": "Windows用製品版（BOOTH）",
-      "url": "",
-      "enabled": false
+      "url": "https://namakubiya.booth.pm/items/9398769",
+      "enabled": true
     },
     {
       "label": "Windows用製品版（DLsite）",
-      "url": "",
-      "enabled": false
+      "url": "ちくわ、うますぎるだろ！！～スイのちくわ専門店～ カヤノゲームス https://dlsharing.com/girls/announce/=/product_id/RJ01795960.html",
+      "enabled": true
     },
     {
       "label": "Full version（itch.io）",
-      "url": "",
-      "enabled": false
+      "url": "https://kayanoinubosaki.itch.io/chikuwa-shop",
+      "enabled": true
     }
   ],
   "noteUrl": "https://note.com/toshino_bakeinu/n/nd9abb0867aee?sub_rt=share_pb",
