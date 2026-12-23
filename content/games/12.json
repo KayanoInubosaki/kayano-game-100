@@ -4,10 +4,13 @@
   "aiDisclosureEn": "The game's character illustrations, food and furniture illustrations, UI artwork, and title illustration are hand-drawn by the creator.\n\nThe creator is responsible for the game's concept, game design, illustration, scenario writing, creative supervision, and final decisions.\n\nGenerative AI is used in the production of some background assets and the opening movie. AI is also used to assist with some writing and translation.\n\nCodex is used for programming, code revisions, and testing.",
   "pressContact": "kayanogames.jp@gmail.com",
   "copyright": "© カヤノゲームス",
-  "trailerUrl": "https://youtu.be/wF4hKbi8yeA",
   "id": 12,
   "title": "ちくわ、うますぎるだろ！！～スイのちくわ専門店～",
-  "description": "Chikuwa Is Ridiculously Good!! ~ Sui's Chikuwa Shop ~\n\nスイと一緒に、ちくわ専門店を開こう。仕入れたちくわを調理し、お客さんに合いそうな一品を提案。好物を見つけながら、営業を重ねてお店のRankを上げる経営ゲームです。\n\n体験版では開店からRank3までを遊べます。製品版には全13種類のちくわ料理、商品の値付け、新たな常連客、Rank10までの経営と物語を収録予定です。\n\nブラウザ体験版は2026年12月13日。\nWindows製品版は2026年12月24日発売予定です。",
+  "description": "Chikuwa Is Ridiculously Good!! ~ Sui's Chikuwa Shop ~\n\nスイと一緒に、ちくわ専門店を開こう。仕入れたちくわを調理し、お客さんに合いそうな一品を提案。好物を見つけながら、営業を重ねてお店のRankを上げる経営ゲームです。\n\n体験版では開店からRank3までを遊べます。製品版には全13種類のちくわ料理、商品の値付け、新たな常連客、Rank10までの経営と物語を収録予定です。\n\nブラウザ体験版は2026年12月13日公開。\nWindows製品版は2026年12月24日発売です。",
+  "detailFacts": [],
+  "detailSections": [],
+  "gallery": [],
+  "trailerUrl": "https://youtu.be/wF4hKbi8yeA",
   "image": "images/games/6972e10a7fa47dce63b56327.png",
   "genre": "経営シミュレーション",
   "tags": [
@@ -55,6 +58,11 @@
       "label": "Full version（itch.io）",
       "url": "",
       "enabled": false
+    },
+    {
+      "label": "ブラウザ製品版（Gumroad）",
+      "url": "https://kayanogames.gumroad.com/l/chikuwa",
+      "enabled": true
     }
   ],
   "noteUrl": "https://note.com/toshino_bakeinu/n/nd9abb0867aee?sub_rt=share_pb",
