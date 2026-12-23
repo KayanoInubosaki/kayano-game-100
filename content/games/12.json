@@ -66,9 +66,9 @@
     }
   ],
   "noteUrl": "https://note.com/toshino_bakeinu/n/nd9abb0867aee?sub_rt=share_pb",
-  "status": "upcoming",
-  "showUpcomingLabel": true,
-  "randomEligible": false,
+  "status": "published",
+  "showUpcomingLabel": false,
+  "randomEligible": true,
   "passwordProtected": false,
   "_fieldStates": {
     "description": "auto",
