@@ -20,31 +20,6 @@
   "releaseDate": "2026-12-24",
   "links": [
     {
-      "label": "ブラウザ体験版（PLiCy）",
-      "url": "https://plicy.net/GamePlay/243755",
-      "enabled": true
-    },
-    {
-      "label": "ブラウザ体験版（フリーゲーム夢現）",
-      "url": "https://freegame-mugen.jp/simulation/game_16641.html",
-      "enabled": true
-    },
-    {
-      "label": "無料体験版（itch.io）",
-      "url": "https://kayanoinubosaki.itch.io/chikuwa",
-      "enabled": true
-    },
-    {
-      "label": "無料体験版（BOOTH）",
-      "url": "https://namakubiya.booth.pm/items/9350272",
-      "enabled": true
-    },
-    {
-      "label": "無料体験版（DLsite）",
-      "url": "https://www.dlsite.com/girls/announce/=/product_id/RJ01795960.html",
-      "enabled": true
-    },
-    {
       "label": "ブラウザ製品版（Gumroad）",
       "url": "https://kayanogames.gumroad.com/l/chikuwa",
       "enabled": true
@@ -62,6 +37,31 @@
     {
       "label": "Windows用製品版（itch.io）",
       "url": "https://kayanoinubosaki.itch.io/chikuwa-shop",
+      "enabled": true
+    },
+    {
+      "label": "ブラウザ体験版（フリーゲーム夢現）",
+      "url": "https://freegame-mugen.jp/simulation/game_16641.html",
+      "enabled": true
+    },
+    {
+      "label": "ブラウザ体験版（PLiCy）",
+      "url": "https://plicy.net/GamePlay/243755",
+      "enabled": true
+    },
+    {
+      "label": "無料体験版（BOOTH）",
+      "url": "https://namakubiya.booth.pm/items/9350272",
+      "enabled": true
+    },
+    {
+      "label": "無料体験版（DLsite）",
+      "url": "https://www.dlsite.com/girls/announce/=/product_id/RJ01795960.html",
+      "enabled": true
+    },
+    {
+      "label": "無料体験版（itch.io）",
+      "url": "https://kayanoinubosaki.itch.io/chikuwa",
       "enabled": true
     }
   ],
