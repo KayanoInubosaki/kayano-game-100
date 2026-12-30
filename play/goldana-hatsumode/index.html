@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゴルダナの初詣代行</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><span>初詣の旅　約2〜3分</span><button id="album">思い出帳</button></header>
+<main>
+<section id="home">
+ <div class="cover">
+  <h1>ゴルダナの<strong>初詣代行</strong></h1>
+  <p>〜寝正月のニンゲンさんに代わって<br>ダナがお詣りするんダナ〜</p>
+  <canvas id="portrait" width="1100" height="532" aria-label="門松と鳥居の前で手を広げるゴルダナ"></canvas>
+ </div>
+ <form class="paper">
+  <img data-key="kagami_mochi" alt="">
+  <h2><label for="amount">ゴルダナのお小遣い</label></h2>
+  <p>0円〜1兆円のゲーム内通貨です。<br>無料で遊べます。</p>
+  <div class="field"><img data-key="coin" alt=""><input id="amount" type="text" enterkeyhint="go" spellcheck="false" inputmode="numeric" value="3000" autocomplete="off" aria-describedby="hint">円</div>
+  <div id="hint" role="status"></div>
+  <div class="row presets"><button type="button">0円</button><button type="button">500円</button><button type="button">3,000円</button><button type="button">1兆円</button></div>
+  <button class="main" id="depart" disabled>準備中…</button>
+  <small>送り出したら、あとは見守るだけ。</small><small>音源の抽出・ゲーム外利用は禁止です。<br>「音・規約」の利用規約をお守りください。</small>
+ </form>
+</section>
+<section id="watch" hidden>
+ <div class="line"><b id="place"></b><span>所持金　<b id="cash"></b></span></div>
+ <progress id="progress" aria-label="旅の進み具合"></progress>
+ <canvas id="scene" aria-label="初詣の様子"></canvas>
+ <h2 id="action" aria-live="polite"></h2>
+ <div class="row"><button id="log">道中記</button><button id="pause">一時停止</button><button class="main" id="photo">記念撮影</button></div>
+</section>
+<section id="result" hidden>
+ <img id="report" alt="初詣代行報告書">
+ <div class="paper">
+ <small id="returning"></small><h2 id="ending"></h2>
+ <div id="facts"></div>
+ <button class="main" id="save">報告書を画像保存</button>
+ <div class="row"><button id="share">共有</button><button id="copy">投稿文コピー</button><button id="tweet">Xで投稿</button></div>
+ <p id="guide"></p>
+ <textarea readonly id="post" hidden aria-label="投稿文"></textarea>
+ <button id="again">もう一度出発する</button>
+ </div>
+</section>
+<section id="book" class="paper" hidden>
+ <h2>初詣の思い出帳</h2>
+ <p>全30種。どんな旅だったかな？</p>
+ <button id="back">戻る</button>
+ <h3>これまでの報告書</h3><div id="historyList"></div><button id="more" hidden>もっと見る</button>
+ <h3>出会った結末</h3><div id="collection"></div>
+</section>
+</main>
+<dialog><h2>道中記</h2><ol></ol><button id="closeLog">閉じる</button></dialog>
+<div role="status" id="notice"></div>
+<script src="assets.js"></script><script src="draw.js"></script><script src="engine.js"></script><script src="trip.js"></script><script src="sounds.js"></script><script src="audio.js"></script><script src="app.js"></script>
+</body>
+</html>

@@ -110,6 +110,8 @@ async function tagPublicPages(out, directory = out) {
 }
 export async function build({root=siteRoot,local=false,out=path.join(root,'dist')}={}){
  const content=await readContent(root);
+ // 014: YouTubeでv04を公開後にこの一時処理を削除する。登録元URLは保持。
+ for(const game of content.games) if(game.id===14) game.trailerUrl='';
  const siteRaw=await fs.readFile(path.join(root,'content/site.json'),'utf8');
  content.site=siteView.normalize(JSON.parse(siteRaw));
  content.revision=createHash('sha256').update(content.revision).update(siteRaw).digest('hex');
@@ -132,6 +134,19 @@ export async function build({root=siteRoot,local=false,out=path.join(root,'dist'
   }
   const worker=await fs.readFile(path.join(root,rel,'sw.js'),'utf8');
   await fs.writeFile(path.join(out,rel,'sw.js'),worker.replace('BUILD_REVISION',revision.update(worker).digest('hex').slice(0,16)));
+ }
+ if (!local && content.games.some(g=>g.id===14 && g.status==='published')) {
+  const rel='play/goldana-hatsumode';
+  await fs.mkdir(path.join(out,rel),{recursive:true});
+  for(const name of ['index.html','style.css','assets.js','draw.js','engine.js','trip.js','sounds.js','audio.js','app.js']){
+   let bytes=await fs.readFile(path.join(root,rel,name));
+   if(name==='index.html'){
+    bytes=withAnalytics(bytes.toString('utf8'),'../../')
+     .replace('<aside class="analytics-notice"', '<aside class="analytics-notice analytics-notice--inline"');
+    if(!bytes.includes('data-analytics-notice hidden'))fail('014の解析設定が見つかりません');
+   }
+   await fs.writeFile(path.join(out,rel,name),bytes);
+  }
  }
  const target=local?root:out;
  await fs.writeFile(path.join(target,'site-data.js'),encode(content.site,'KAYANO_SITE'));

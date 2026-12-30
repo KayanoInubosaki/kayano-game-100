@@ -59,6 +59,17 @@
 
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
+    // 014の本編だけで一度登録。未同意時の出発を後から集計しない。
+    if (current.origin === 'https://kayanoinubosaki.github.io' &&
+        /^\/kayano-game-100\/play\/goldana-hatsumode\/(?:index\.html)?$/.test(current.pathname)) {
+      window.addEventListener('goldana:trip-start', () => {
+        if (choice !== 'yes' || window[disable]) return;
+        try {
+          if (localStorage.getItem(key) !== 'yes') return;
+          gtag('event', 'goldana_trip_start', {game_id: '014'});
+        } catch { /* 保存領域が使えない場合は計測しない */ }
+      });
+    }
     gtag('consent', 'default', {
       analytics_storage: 'granted',
       ad_storage: 'denied',
