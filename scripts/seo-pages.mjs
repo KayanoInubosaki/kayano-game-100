@@ -62,8 +62,28 @@ function ipContent(ip,games){
  const related=games.filter(g=>core.visible(g)&&ip.gameTag&&(g.tags||[]).includes(ip.gameTag));
  return `<a class="ip-back" href="../../index.html#ip">← 個人IP一覧へ戻る</a><article id="ip-detail"><div class="ip-detail-hero"><div class="ip-detail-cover"><img src="../../${e(ipImage(ip))}" alt="${e(ip.name)}"></div><div class="ip-detail-heading"><h1>${e(ip.name)}</h1>${ip.description?`<p class="ip-detail-description">${e(ip.description)}</p>`:''}<div class="ip-detail-meta"><p class="ip-detail-category">${e(ip.category||'個人IP')}</p>${ip.summary&&ip.summary!==ip.category?`<p class="ip-detail-summary">${e(ip.summary)}</p>`:''}</div></div></div>${links.length?`<section class="ip-detail-section"><h2>関連リンク</h2><div class="ip-detail-links">${links.map(l=>`<a href="${e(l.url)}" target="_blank" rel="noopener noreferrer">${icon(l.key)}<span class="ip-link-label">${e(l.label)}</span><span class="ip-link-arrow" aria-hidden="true">↗</span></a>`).join('')}</div></section>`:''}${related.length?`<section class="ip-detail-section"><h2>関連ゲーム</h2><ul class="ip-related-games">${related.map(g=>`<li><a class="ip-related-link" href="../../${core.gamePath(g)}"><img src="../../${e(gameImage(g))}" alt="" loading="lazy"><span class="ip-related-title">${e(g.title)}</span><span class="ip-related-status">${e(g.status==='published'?'公開中':core.label(g))}</span><span class="ip-related-arrow" aria-hidden="true">→</span></a></li>`).join('')}</ul><p><a class="ip-detail-allgames" href="../../index.html#collection?tag=${encodeURIComponent(ip.gameTag)}">関連ゲームを一覧で見る ↗</a></p></section>`:''}</article>`;
 }
-function shell(template,meta,body,isIP){
- const header=template.match(/<header\b[\s\S]*?<\/header>/)[0].replace(/href="#/g,'href="../../index.html#').replace(/ aria-current="page"/g,'');
+function modCard(m){
+ const facts=[['対応ゲーム',m.game+' '+m.version],['対応言語',m.languages],['MOD利用料金',m.fee],
+  ['必須DLC・必須外部MOD',m.requirements],['制作',m.author],['公開日',m.date]];
+ const action=(url,label,cls='')=>{
+  if(!core.validUrl(url)||!url.startsWith('https://')) throw Error('MODリンク不正: '+url);
+  return link(url,label,cls);
+ };
+ return `<article class="feature-work">
+ <div><img src="../images/mods/${e(m.thumbnail)}" alt="${e(m.title)} 紹介画像">
+ ${m.screenshot?`<img src="../images/mods/${e(m.screenshot)}" alt="${e(m.title)} ゲーム画面">`:''}</div>
+ <div><h2>${e(m.title)}</h2>
+ ${m.description.map(p=>'<p>'+e(p)+'</p>').join('')}
+ <dl>${facts.filter(([,v])=>v).map(([k,v])=>`<div><dt>${k}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>
+ <p class="requires">${e(m.notice)}</p>
+ ${action(m.download,m.button,'dialog-link')}
+ <div class="more">${m.pv?action(m.pv,'YouTubeで紹介PVを見る'):''}
+ ${(m.related||[]).map(([label,url])=>action(url,label)).join('')}</div>
+ <small>${e(m.credit)}</small><small lang="en">${e(m.rights)}</small></div></article>`;
+}
+function shell(template,meta,body,isIP,mods=false){
+ const header=template.match(/<header\b[\s\S]*?<\/header>/)[0].replace(/href="#/g,'href="../../index.html#').replace(/ aria-current="page"/g,'')
+  .replace('href="mods/"',mods?'aria-current="page" href="./"':'href="../../mods/"');
  const footer=template.match(/<footer\b[\s\S]*?<\/footer>/)[0].replace(/href="#games"/g,'href="../../index.html#games"');
  const ribbon=template.match(/<div aria-hidden="true" class="ribbon">[\s\S]*?<\/div>/)[0];
  return `<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3e9">\n${meta}\n<link rel="icon" href="data:,"><link rel="stylesheet" href="../../styles.css"></head><body><a class="skip-link" href="#detail-main">本文に移動</a>${ribbon}${header}<main id="detail-main" class="shell ip-detail-main${isIP?'':' game-detail-main'}" tabindex="-1">${body}</main>${footer}</body></html>\n`;
@@ -71,6 +91,16 @@ function shell(template,meta,body,isIP){
 export async function generatePages(out,content,template){
  const games=content.games.filter(core.visible),ips=content.ips,urls=[baseURL];
  const pageMetadata=options=>metadata({...options,siteName:content.site.common.siteName});
+ const mods=content.mods;
+ const intro='カヤノゲームスが制作したゲームMODを紹介します。';
+ const body=`<h1>MOD</h1><p>${intro}</p>
+ <p>既存のゲームに、新しいキャラクターや遊び方を追加する作品です。MODごとに対応ゲームや導入条件が異なりますので、各作品の説明をご確認ください。</p>
+ ${mods.map(modCard).join('\n')}`;
+ const modURL=absolute('mods/');
+ const modMeta=pageMetadata({title:'MOD',description:intro,url:modURL,image:'images/mods/'+mods[0].thumbnail});
+ await fs.mkdir(path.join(out,'mods'),{recursive:true});
+ await fs.writeFile(path.join(out,'mods/index.html'),shell(template,modMeta,body,false,true).replaceAll('../../','../'));
+ urls.push(modURL);
  // A real, visible HTML card grid is present even without JavaScript.
  let home=template.replace('<div aria-label="ゲーム作品一覧" class="games-grid" id="games-grid"></div>',`<div aria-label="ゲーム作品一覧" class="games-grid" id="games-grid">${Array.from({length:Math.max(100,...games.map(g=>g.id))},(_,i)=>{const g=games.find(g=>g.id===i+1);return g?gameCard(g):`<div class="empty-slot" aria-label="No.${String(i+1).padStart(3,'0')} これからのゲーム"><span class="slot-num">${String(i+1).padStart(3,'0')}</span><span class="slot-star" aria-hidden="true">✳</span><span class="slot-title">未登録</span></div>`;}).join('')}</div>`).replace('<div class="ip-grid" id="ip-grid"></div>',`<div class="ip-grid" id="ip-grid">${ips.map(ipCard).join('')}</div>`);
  home=home.replace('id="registered-total">00','id="registered-total">'+String(content.games.length).padStart(2,'0')).replace('id="live-total">00','id="live-total">'+String(games.filter(g=>g.status==='published').length).padStart(2,'0'));

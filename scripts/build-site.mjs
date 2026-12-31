@@ -110,14 +110,24 @@ async function tagPublicPages(out, directory = out) {
 }
 export async function build({root=siteRoot,local=false,out=path.join(root,'dist')}={}){
  const content=await readContent(root);
- // 014: YouTubeでv04を公開後にこの一時処理を削除する。登録元URLは保持。
- for(const game of content.games) if(game.id===14) game.trailerUrl='';
  const siteRaw=await fs.readFile(path.join(root,'content/site.json'),'utf8');
  content.site=siteView.normalize(JSON.parse(siteRaw));
  content.revision=createHash('sha256').update(content.revision).update(siteRaw).digest('hex');
  const template=siteView.renderHTML(await fs.readFile(path.join(root,'index.html'),'utf8'),content.site);
+ const mods=JSON.parse(await fs.readFile(path.join(root,'content/mods.json'),'utf8'));
+ const modImages=new Set();
+ for(const m of mods){
+  for(const key of ['title','game','version','languages','fee','requirements','notice','download','button','thumbnail']){
+   if(!m[key]?.trim()) fail('MOD 必須項目: '+key);
+  }
+  if(!Array.isArray(m.description)||!m.description.length) fail('MOD 説明不足');
+  for(const file of [m.thumbnail,m.screenshot].filter(Boolean)){
+   if(!/^[a-z0-9_-]+[.](png|jpg|webp)$/i.test(file)) fail('MOD 画像名不正');
+   modImages.add('images/mods/'+file);
+  }
+ }
  // Validate all inputs before writing anything. Dist is an allowlist, never a copy of the checkout.
- if(!local){await fs.mkdir(out,{recursive:true});if((await fs.readdir(out)).length)fail('出力先が空ではありません。新しい空の出力先を指定してください');for(const name of publicFiles)await fs.copyFile(path.join(root,name),path.join(out,name));const used=new Set([...content.games.filter(g=>g.status!=='hidden').flatMap(g=>[gameImage(g),...gameExtraImages(g)]),...content.ips.map(ipImage)]);for(const rel of used){await fs.mkdir(path.dirname(path.join(out,rel)),{recursive:true});await fs.copyFile(path.join(root,rel),path.join(out,rel));}await fs.writeFile(path.join(out,'ip.html'),siteView.renderHTML(await fs.readFile(path.join(root,'ip.html'),'utf8'),content.site));await generatePages(out,content,template);}
+ if(!local){await fs.mkdir(out,{recursive:true});if((await fs.readdir(out)).length)fail('出力先が空ではありません。新しい空の出力先を指定してください');for(const name of publicFiles)await fs.copyFile(path.join(root,name),path.join(out,name));const used=new Set([...modImages,...content.games.filter(g=>g.status!=='hidden').flatMap(g=>[gameImage(g),...gameExtraImages(g)]),...content.ips.map(ipImage)]);for(const rel of used){await fs.mkdir(path.dirname(path.join(out,rel)),{recursive:true});await fs.copyFile(path.join(root,rel),path.join(out,rel));}await fs.writeFile(path.join(out,'ip.html'),siteView.renderHTML(await fs.readFile(path.join(root,'ip.html'),'utf8'),content.site));await generatePages(out,{...content,mods},template);}
  if (!local) await tagPublicPages(out);
  if (!local && content.games.some(g=>g.id===10 && g.status!=='hidden')) {
   const rel = 'play/goldana-asobo';

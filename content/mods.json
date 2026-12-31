@@ -1,0 +1,35 @@
+[
+  {
+    "title": "ゴルダナMOD（RimWorld）",
+    "game": "RimWorld",
+    "version": "1.7",
+    "languages": "日本語・英語",
+    "fee": "無料",
+    "requirements": "なし",
+    "author": "カヤノゲームス",
+    "date": "2026年12月30日",
+    "thumbnail": "goldana.png",
+    "screenshot": "colony.jpg",
+    "description": [
+      "死ぬと2匹に増えて復活する、かわいい小動物「ゴルダナ」がRimWorldの世界に登場！",
+      "ペットとしてかわいがったり、調教して入植者の仕事を手伝ってもらったりすることができます。",
+      "惑星全土をゴルダナでいっぱいにすることも可能です。専用クエスト4種類と、ゴルダナとの共存を目指す独自のエンディングが追加されます。"
+    ],
+    "notice": "本作品はRimWorld用のMODです。単体で遊ぶことはできません。プレイするには、別途RimWorld本体の購入・導入が必要です。",
+    "download": "https://steamcommunity.com/sharedfiles/filedetails/?id=3866441741",
+    "button": "Steam Workshopで入手する",
+    "pv": "https://youtu.be/vRIjAoiqwnU",
+    "related": [
+      [
+        "RimWorld Mod データベースで詳細を見る",
+        "https://rimworld.2game.info/detail.php?id=3866441741"
+      ],
+      [
+        "SteamでRimWorld本体を購入する",
+        "https://store.steampowered.com/app/294100/RimWorld/"
+      ]
+    ],
+    "credit": "ゴルダナは「ゴルダナ総合案内所」のオリジナルキャラクターです。カヤノゲームス制作の非公式MODです。",
+    "rights": "Portions of the materials used to create this content/mod are trademarks and/or copyrighted works of Ludeon Studios Inc. All rights reserved by Ludeon. This content/mod is not official and is not endorsed by Ludeon."
+  }
+]
