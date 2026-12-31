@@ -9,8 +9,7 @@
   ],
   "searchTerms": "運送会社経営シミュレーション",
   "description": "ドラゴンに荷物を積んで送り届け、島々を発展させよう！ ドラゴンによる運送会社を経営するシミュレーションゲームです。",
-  "status": "upcoming",
-  "upcomingLabel": "無料体験版公開予定",
+  "status": "published",
   "releaseDate": "2027-01-01",
   "randomEligible": false,
   "url": "",
@@ -18,13 +17,13 @@
   "links": [
     {
       "label": "無料体験版（PLiCy）",
-      "url": "",
-      "enabled": false
+      "url": "https://plicy.net/GamePlay/244953",
+      "enabled": true
     },
     {
       "label": "無料体験版（itch.io）",
-      "url": "",
-      "enabled": false
+      "url": "https://kayanoinubosaki.itch.io/dragon-transport",
+      "enabled": true
     },
     {
       "label": "無料体験版（DLsite・Windows）",
@@ -94,7 +93,7 @@
       "value": "Windows PC・iPhone Safari（横画面）で起動・操作・セーブ再開を確認済み"
     },
     {
-      "label": "無料体験版公開予定",
+      "label": "無料体験版公開日",
       "value": "2027年1月1日"
     },
     {
@@ -180,5 +179,6 @@
   ],
   "id": 13,
   "image": "images/games/013.png",
-  "detailImage": "images/games/013-main.png"
+  "detailImage": "images/games/013-main.png",
+  "publishedLabel": "無料体験版公開中"
 }

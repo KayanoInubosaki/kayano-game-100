@@ -3,6 +3,7 @@
   const validUrl = (value) => {try {const u = new URL(String(value || ''));return ['http:', 'https:'].includes(u.protocol) ? u.href : '';}catch {return '';}};
   const visible = (game) => game.status !== 'hidden';
   const label = (game) => {
+    if(game.status === 'published')return String(game.publishedLabel || '').trim();
     if(game.status !== 'upcoming' || game.showUpcomingLabel === false)return '';
     return String(game.upcomingLabel === undefined ? '公開予定' : (game.upcomingLabel ?? '')).trim();
   };
